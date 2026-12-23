@@ -1,0 +1,19 @@
+{
+  "name": "poc-safety-guard",
+  "version": "0.1.0",
+  "description": "A hook that blocks risky shell commands",
+  "author": {
+    "name": "SarathChandraBellam"
+  },
+  "repository": "https://github.com/SarathChandraBellam/poc-marketplace",
+  "keywords": [
+    "hooks",
+    "safety"
+  ],
+  "hooks": {
+    "paths": [
+      "devin/hooks.json"
+    ],
+    "exclusive": true
+  }
+}

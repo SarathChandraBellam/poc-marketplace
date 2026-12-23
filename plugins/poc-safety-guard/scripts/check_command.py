@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
-"""PreToolUse hook: ask the user before a risky Bash command runs.
+"""PreToolUse hook: stop a risky shell command before it runs.
 
-Reads the hook event as JSON on stdin. Prints an "ask" decision when a rule
-matches, and prints nothing otherwise, so normal permission rules apply.
+Reads the hook event as JSON on stdin. When a rule matches, prints an "ask"
+decision for Claude Code or, with --devin, a "block" decision, because Devin
+hooks cannot ask. Prints nothing otherwise, so normal permission rules apply.
 This is a pattern check to catch accidents, not a security boundary.
 """
 import json
@@ -34,12 +35,17 @@ def find_risk(command):
 def main():
     event = json.load(sys.stdin)
     reason = find_risk(event.get("tool_input", {}).get("command", ""))
-    if reason:
+    if not reason:
+        return
+    message = f"poc-safety-guard: this command {reason}."
+    if "--devin" in sys.argv[1:]:
+        print(json.dumps({"decision": "block", "reason": message}))
+    else:
         print(json.dumps({
             "hookSpecificOutput": {
                 "hookEventName": "PreToolUse",
                 "permissionDecision": "ask",
-                "permissionDecisionReason": f"poc-safety-guard: this command {reason}.",
+                "permissionDecisionReason": message,
             }
         }))
 
