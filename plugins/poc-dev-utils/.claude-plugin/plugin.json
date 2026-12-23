@@ -1,0 +1,15 @@
+{
+  "name": "poc-dev-utils",
+  "version": "0.1.0",
+  "description": "A local MCP server with UUID, hash and Base64 tools",
+  "author": {
+    "name": "SarathChandraBellam"
+  },
+  "repository": "https://github.com/SarathChandraBellam/poc-marketplace",
+  "keywords": [
+    "mcp",
+    "uuid",
+    "hash",
+    "base64"
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-marketplace.json",
+  "name": "poc-marketplace",
+  "description": "Sample Claude Code marketplace with three small plugins: a skill and agent, a hook, and an MCP server",
+  "owner": {
+    "name": "SarathChandraBellam"
+  },
+  "plugins": [
+    {
+      "name": "poc-code-reviewer",
+      "source": "./plugins/poc-code-reviewer",
+      "description": "A read-only review agent and a skill that runs it on your changes",
+      "category": "development",
+      "tags": ["review", "agents"]
+    },
+    {
+      "name": "poc-safety-guard",
+      "source": "./plugins/poc-safety-guard",
+      "description": "A hook that asks before risky shell commands run",
+      "category": "security",
+      "tags": ["hooks", "safety"]
+    },
+    {
+      "name": "poc-dev-utils",
+      "source": "./plugins/poc-dev-utils",
+      "description": "A local MCP server with UUID, hash and Base64 tools",
+      "category": "development",
+      "tags": ["mcp", "utilities"]
+    }
+  ]
+}

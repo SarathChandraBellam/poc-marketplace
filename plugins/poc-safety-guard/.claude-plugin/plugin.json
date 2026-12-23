@@ -1,0 +1,13 @@
+{
+  "name": "poc-safety-guard",
+  "version": "0.1.0",
+  "description": "A hook that asks before risky shell commands run",
+  "author": {
+    "name": "SarathChandraBellam"
+  },
+  "repository": "https://github.com/SarathChandraBellam/poc-marketplace",
+  "keywords": [
+    "hooks",
+    "safety"
+  ]
+}

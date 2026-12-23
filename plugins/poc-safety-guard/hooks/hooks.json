@@ -1,0 +1,17 @@
+{
+  "description": "Ask before risky shell commands run",
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/scripts/check_command.py\"",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}
