@@ -1,0 +1,26 @@
+{
+  "name": "poc-marketplace",
+  "version": "0.1.0",
+  "description": "Sample Devin marketplace: installs the three poc plugins",
+  "author": {
+    "name": "SarathChandraBellam"
+  },
+  "repository": "https://github.com/SarathChandraBellam/poc-marketplace",
+  "requiredPlugins": [
+    {
+      "source": "git-subdir",
+      "url": "https://github.com/SarathChandraBellam/poc-marketplace.git",
+      "path": "plugins/poc-code-reviewer"
+    },
+    {
+      "source": "git-subdir",
+      "url": "https://github.com/SarathChandraBellam/poc-marketplace.git",
+      "path": "plugins/poc-safety-guard"
+    },
+    {
+      "source": "git-subdir",
+      "url": "https://github.com/SarathChandraBellam/poc-marketplace.git",
+      "path": "plugins/poc-dev-utils"
+    }
+  ]
+}

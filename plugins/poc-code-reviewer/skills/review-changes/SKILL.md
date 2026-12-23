@@ -13,5 +13,5 @@ Base ref, if given: $ARGUMENTS
    - Otherwise, uncommitted work: `git diff HEAD`, plus untracked files from `git status --short`.
    - If there is no uncommitted work, compare the branch with the default branch.
 2. If the diff is empty, say so and stop.
-3. Start the `poc-code-reviewer:reviewer` agent. Tell it exactly which diff command to run and what the change is meant to do.
+3. Start the `poc-code-reviewer:reviewer` agent. Tell it exactly which diff command to run and what the change is meant to do. If that agent is not available, do the review yourself.
 4. Check each finding against the code, drop any that do not hold, and give the user the rest, most severe first. Do not fix anything unless asked.

@@ -1,0 +1,13 @@
+{
+  "name": "poc-code-reviewer",
+  "version": "0.1.0",
+  "description": "A read-only review agent and a skill that runs it on your changes",
+  "author": {
+    "name": "SarathChandraBellam"
+  },
+  "repository": "https://github.com/SarathChandraBellam/poc-marketplace",
+  "keywords": [
+    "review",
+    "agent"
+  ]
+}

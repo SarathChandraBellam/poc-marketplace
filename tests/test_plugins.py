@@ -5,18 +5,47 @@ import sys
 import unittest
 from pathlib import Path
 
-PLUGINS = Path(__file__).resolve().parent.parent / "plugins"
+ROOT = Path(__file__).resolve().parent.parent
+PLUGINS = ROOT / "plugins"
 
 
-def run(script, stdin):
-    return subprocess.run([sys.executable, PLUGINS / script], input=stdin,
+def load(path):
+    return json.loads((ROOT / path).read_text())
+
+
+def run(script, stdin, *args):
+    return subprocess.run([sys.executable, PLUGINS / script, *args], input=stdin,
                           capture_output=True, text=True, check=True).stdout
 
 
+class Manifests(unittest.TestCase):
+    """The Claude Code and Devin files must describe the same plugins."""
+
+    def test_both_marketplaces_list_every_plugin(self):
+        paths = {f"plugins/{path.name}" for path in PLUGINS.iterdir()}
+        claude = load(".claude-plugin/marketplace.json")["plugins"]
+        devin = load(".devin-plugin/plugin.json")["requiredPlugins"]
+        self.assertEqual({entry["source"].removeprefix("./") for entry in claude}, paths)
+        self.assertEqual({entry["path"] for entry in devin}, paths)
+
+    def test_names_and_versions_match(self):
+        for path in PLUGINS.iterdir():
+            with self.subTest(path.name):
+                claude = load(path / ".claude-plugin/plugin.json")
+                devin = load(path / ".devin-plugin/plugin.json")
+                self.assertEqual(claude["name"], path.name)
+                self.assertEqual(devin["name"], path.name)
+                self.assertEqual(claude["version"], devin["version"])
+
+    def test_devin_hook_files_exist(self):
+        for path in load("plugins/poc-safety-guard/.devin-plugin/plugin.json")["hooks"]["paths"]:
+            self.assertIn("PreToolUse", load(PLUGINS / "poc-safety-guard" / path))
+
+
 class SafetyGuard(unittest.TestCase):
-    def check(self, command):
+    def check(self, command, *args):
         event = {"tool_name": "Bash", "tool_input": {"command": command}}
-        return run("poc-safety-guard/scripts/check_command.py", json.dumps(event))
+        return run("poc-safety-guard/scripts/check_command.py", json.dumps(event), *args)
 
     def test_risky_commands_ask(self):
         for command in ("rm -rf build", "rm -r -f build", "rm --recursive --force x",
@@ -26,6 +55,10 @@ class SafetyGuard(unittest.TestCase):
             with self.subTest(command):
                 output = json.loads(self.check(command))["hookSpecificOutput"]
                 self.assertEqual(output["permissionDecision"], "ask")
+
+    def test_devin_blocks(self):
+        self.assertEqual(json.loads(self.check("rm -rf build", "--devin"))["decision"], "block")
+        self.assertEqual(self.check("ls", "--devin"), "")
 
     def test_normal_commands_pass(self):
         for command in ("ls -la", "rm file.txt", "rm -r build", "rm a; grep -rf patterns .",
